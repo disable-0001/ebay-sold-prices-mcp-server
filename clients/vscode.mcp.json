@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "ebay-sold-prices": {
+      "type": "http",
+      "url": "https://barcodes.gg/mcp",
+      "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+    }
+  }
+}

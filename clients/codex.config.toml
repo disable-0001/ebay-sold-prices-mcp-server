@@ -1,0 +1,3 @@
+[mcp_servers.ebay-sold-prices]
+url = "https://barcodes.gg/mcp"
+bearer_token_env_var = "BARCODES_TOKEN"

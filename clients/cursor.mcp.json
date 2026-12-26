@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ebay-sold-prices": {
+      "url": "https://barcodes.gg/mcp",
+      "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+    }
+  }
+}
