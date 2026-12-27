@@ -5,7 +5,7 @@
 To ask an AI assistant for eBay sold prices, connect it to the remote MCP server `https://barcodes.gg/mcp` with an API token.
 The tool `lookup_sold_prices` searches eBay at the time of the question. It returns the median price, the units sold, the sell-through rate and up to 200 sold listings.
 
-- No eBay developer account and no local installation: it is one HTTPS address (Streamable HTTP).
+- No eBay developer account. Use one HTTPS address (Streamable HTTP) without an installation, or the npm package for a client that starts local servers.
 - 16 eBay sites, and sales of up to 3 years back.
 - One answered search costs one API call. When eBay does not answer, the search costs nothing.
 - A new account has 250 test calls for 7 days, without a payment method. After that, plans start at [€19 a month](https://barcodes.gg/pricing).
@@ -20,6 +20,20 @@ Make an account on [barcodes.gg](https://barcodes.gg/pricing), then make an API 
 
 ```sh
 claude mcp add --transport http ebay-sold-prices https://barcodes.gg/mcp --header "Authorization: Bearer YOUR_TOKEN"
+```
+
+**A client that starts local servers** (npm package [@barcodesgg/ebay-sold-prices-mcp](https://www.npmjs.com/package/@barcodesgg/ebay-sold-prices-mcp), Node.js 18.17 or later):
+
+```json
+{
+  "mcpServers": {
+    "ebay-sold-prices": {
+      "command": "npx",
+      "args": ["-y", "@barcodesgg/ebay-sold-prices-mcp"],
+      "env": { "BARCODES_API_TOKEN": "YOUR_TOKEN" }
+    }
+  }
+}
 ```
 
 **Cursor**: copy [clients/cursor.mcp.json](clients/cursor.mcp.json) to `~/.cursor/mcp.json`.
@@ -110,7 +124,7 @@ Without a token, `--tools` shows three free barcode tools. With a token of the p
 
 - 200 sold searches a day for each account, and 60 MCP calls a minute.
 - The server reads sold prices. It does not see your eBay account, and it does not make, change or show active listings.
-- This server is hosted. The repository holds the client files and the test client, not the source of the server.
+- This server is hosted. The repository holds the client files, the test client and the npm package (a local entry to the hosted server), not the source of the server.
 
 ## Which eBay MCP server do you need?
 

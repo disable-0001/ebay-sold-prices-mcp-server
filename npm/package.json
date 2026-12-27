@@ -1,0 +1,17 @@
+{
+  "name": "@barcodesgg/ebay-sold-prices-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for eBay sold prices: median price, units sold, sell-through rate and sold listings from 16 eBay sites, for Claude, Cursor, Codex and VS Code.",
+  "mcpName": "gg.barcodes/ebay-sold-prices",
+  "type": "module",
+  "bin": { "ebay-sold-prices-mcp": "index.mjs" },
+  "files": ["index.mjs", "tool.json"],
+  "engines": { "node": ">=18.17" },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "ebay", "ebay-sold", "ebay-sold-prices", "sold-listings", "completed-listings", "sold-comps", "marketplace-insights", "sell-through", "resale", "claude", "cursor"],
+  "homepage": "https://barcodes.gg/ebay-mcp-server",
+  "repository": { "type": "git", "url": "git+https://github.com/disable-0001/ebay-sold-prices-mcp-server.git", "directory": "npm" },
+  "bugs": "https://github.com/disable-0001/ebay-sold-prices-mcp-server/issues",
+  "author": "Barcodes.gg <mail@barcodes.gg> (https://barcodes.gg)",
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
+}

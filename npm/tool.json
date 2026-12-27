@@ -1,0 +1,153 @@
+{
+  "name": "lookup_sold_prices",
+  "title": "Search eBay sold listings live",
+  "description": "Searches eBay sold listings at the time of the call, for any keyword, a barcode or a style code. Returns the median and average price of the latest sales without other models and extreme prices, the units sold, the sell-through and up to 200 listings with price, units sold and last sale time. A keyword search uses the category that eBay suggests, so a phone search finds phones and not cases. Uses 1 API call per answered search (0 when eBay does not answer); requires prices token ability.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "q": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 200,
+        "description": "Any keyword, for example iPhone 16 Pro 256GB. Put - before a word to leave it out: iphone 14 pro -max. Provide exactly one of q, barcode or style_code."
+      },
+      "barcode": {
+        "type": "string",
+        "pattern": "^[0-9]{8,14}$",
+        "description": "UPC/EAN/GTIN barcode of one size. The search uses its style code and its size."
+      },
+      "style_code": {
+        "type": "string",
+        "description": "Sneaker style code, for example DD1391-100."
+      },
+      "size": {
+        "type": "string",
+        "description": "Shoe size with q or style_code, for example 42.5, EU 42.5 or US 9."
+      },
+      "site": {
+        "type": "string",
+        "enum": [
+          "com",
+          "co.uk",
+          "de",
+          "fr",
+          "it",
+          "es",
+          "ca",
+          "com.au",
+          "at",
+          "ch",
+          "ie",
+          "nl",
+          "pl",
+          "be-fr",
+          "be-nl",
+          "com.my",
+          "all"
+        ],
+        "description": "eBay site (default com)."
+      },
+      "category": {
+        "type": "string",
+        "description": "eBay category number, for example 15709. Without it, a keyword search uses the category that eBay suggests."
+      },
+      "raw": {
+        "type": "boolean",
+        "description": "true: no suggested category, and all listings stay. Default false."
+      },
+      "condition": {
+        "type": "string",
+        "description": "new, new_with_defects, refurbished, used, parts or eBay condition numbers, separated by commas."
+      },
+      "buying_format": {
+        "type": "string",
+        "description": "auction, fixed_price, best_offer, separated by commas."
+      },
+      "top_rated": {
+        "type": "boolean"
+      },
+      "authenticity_guaranteed": {
+        "type": "boolean"
+      },
+      "seller_country": {
+        "type": "string",
+        "description": "Country codes, for example US,GB."
+      },
+      "buyer_country": {
+        "type": "string",
+        "description": "Country codes, for example US,GB."
+      },
+      "aspects": {
+        "type": "object",
+        "description": "eBay item specifics in the language of the site, for example {\"Brand\": \"Nike\"}. Put | between values.",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "newest",
+          "oldest",
+          "price_high",
+          "price_low",
+          "units_high",
+          "units_low",
+          "revenue_high",
+          "revenue_low",
+          "shipping_high",
+          "shipping_low",
+          "bids_high",
+          "bids_low"
+        ],
+        "description": "Default newest."
+      },
+      "min_price": {
+        "type": "number"
+      },
+      "max_price": {
+        "type": "number"
+      },
+      "days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1095,
+        "description": "Default 90."
+      },
+      "sold_after": {
+        "type": "string",
+        "format": "date",
+        "description": "YYYY-MM-DD, in the last 3 years."
+      },
+      "sold_before": {
+        "type": "string",
+        "format": "date",
+        "description": "YYYY-MM-DD, in the last 3 years."
+      },
+      "count": {
+        "type": "integer",
+        "enum": [
+          10,
+          20,
+          50,
+          100,
+          200
+        ]
+      },
+      "page": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "annotations": {
+    "title": "Search eBay sold listings live",
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "gg.barcodes/ebay-sold-prices",
+  "title": "eBay sold prices",
+  "description": "eBay sold prices: median, units sold, sell-through and sold listings from 16 eBay sites.",
+  "version": "1.0.0",
+  "websiteUrl": "https://barcodes.gg/ebay-mcp-server",
+  "repository": {
+    "url": "https://github.com/disable-0001/ebay-sold-prices-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@barcodesgg/ebay-sold-prices-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BARCODES_API_TOKEN",
+          "description": "Barcodes.gg API token with the ability Resale Prices. Make one at https://barcodes.gg/pricing.",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
