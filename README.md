@@ -137,6 +137,7 @@ Without a token, `--tools` shows three free barcode tools. With a token of the p
 ## Related
 
 - [ebay-sold-prices-api](https://github.com/disable-0001/ebay-sold-prices-api): the same search over REST, for Python, Node.js and CSV lists.
+- [ebay-price-history-api](https://github.com/disable-0001/ebay-price-history-api): sold prices per month, quarter or year for the last 3 years, with a chart.
 - [barcodes-gg-mcp](https://github.com/disable-0001/barcodes-gg-mcp): all tools of the server, with barcodes, style codes and sneaker prices per size.
 - [eBay sold listings API](https://barcodes.gg/ebay-sold-listings-api) and its [documentation](https://barcodes.gg/guide/docs/api-instructions/sold-search/).
 
